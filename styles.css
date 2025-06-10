@@ -1,0 +1,124 @@
+@font-face {
+  font-family: 'RetroFont';
+  src: url('assets/fonts/retro-font.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'PixelFont';
+  src: url('assets/fonts/pixel-font.ttf') format('truetype');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: 'PixelFont', sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+
+#container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#shaderCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#titleContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 2rem;
+}
+
+#gameTitle {
+  font-family: 'RetroFont', sans-serif;
+  font-size: 5rem;
+  letter-spacing: 0.5rem;
+  text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+  color: #fff;
+  transform: perspective(500px) rotateX(10deg);
+  animation: titlePulse 2s infinite alternate;
+}
+
+#menuOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.option {
+  font-size: 1.5rem;
+  padding: 0.5rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+  letter-spacing: 0.2rem;
+}
+
+.option:hover, .option.selected {
+  color: #0ff;
+  text-shadow: 0 0 10px #0ff, 0 0 15px #0ff;
+  transform: scale(1.05);
+}
+
+#versionInfo {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  font-family: 'PixelFont', sans-serif;
+}
+
+@keyframes titlePulse {
+  0% {
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+  }
+  100% {
+    text-shadow: 0 0 15px #0ff, 0 0 25px #0ff, 0 0 35px #0ff, 0 0 45px #0ff;
+  }
+}
+
+@media (max-width: 768px) {
+  #gameTitle {
+    font-size: 3rem;
+  }
+  
+  .option {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #gameTitle {
+    font-size: 2rem;
+  }
+  
+  .option {
+    font-size: 1rem;
+  }
+}
